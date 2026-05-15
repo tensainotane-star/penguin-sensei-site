@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="ペンギン先生（たかはし あやお）の公式サイト。元小学校教員として、子ども達の可能性を信じる気持ちを発信しています。" />
+
+<title>ペンギン先生 ｜ たかはし あやお</title>
+<style>
+  /* ---------- Reset / base ---------- */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg:           #fefdfb;
+    --bg-soft:      #f1f8fc;
+    --bg-cream:     #fff7e3;
+    --primary:      #7cb9d8;   /* やさしい空色 */
+    --primary-dark: #4a8db8;
+    --secondary:    #a8d5ba;   /* やわらかい緑 */
+    --accent:       #ffd56b;   /* くちばしの黄 */
+    --penguin-navy: #3d4a5c;
+    --text:         #3d4a5c;
+    --text-soft:    #6c7a8a;
+    --white:        #ffffff;
+    --shadow-soft:  0 4px 20px rgba(124, 185, 216, 0.12);
+    --shadow-card:  0 8px 30px rgba(124, 185, 216, 0.18);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: "Hiragino Maru Gothic ProN", "ヒラギノ丸ゴ ProN W4",
+                 "Hiragino Maru Gothic Pro", "Hiragino Sans",
+                 "Quicksand", "メイリオ", Meiryo,
+                 -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.85;
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: inherit; }
+
+  /* ---------- Navigation ---------- */
+  nav {
+    position: sticky;
+    top: 0;
+    background: rgba(254, 253, 251, 0.92);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    z-index: 100;
+    padding: 0.9rem 1.5rem;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+  }
+  .nav-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+  }
+  .nav-logo {
+    font-weight: 700;
+    font-size: 1.05rem;
+    color: var(--text);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .nav-logo svg { display: block; }
+  .nav-links {
+    display: flex;
+    gap: 1.4rem;
+    list-style: none;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+  .nav-links a {
+    color: var(--text-soft);
+    text-decoration: none;
+    font-size: 0.92rem;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--primary-dark); }
+  .nav-links a.nav-blog {
+    background: #41C9B4;
+    color: white;
+    padding: 0.4rem 0.95rem;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 0.85rem;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .nav-links a.nav-blog:hover {
+    background: #2da896;
+    color: white;
+    transform: translateY(-1px);
+  }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    background: linear-gradient(180deg, #e8f4fb 0%, #fefdfb 100%);
+    padding: 4.5rem 1.5rem 5rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before, .hero::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(28px);
+    pointer-events: none;
+  }
+  .hero::before {
+    top: 18%; left: 6%;
+    width: 110px; height: 110px;
+    background: rgba(255, 213, 107, 0.35);
+  }
+  .hero::after {
+    bottom: 14%; right: 8%;
+    width: 130px; height: 130px;
+    background: rgba(168, 213, 186, 0.35);
+  }
+  .hero-inner {
+    max-width: 760px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+  .penguin-illustration {
+    width: 200px;
+    height: 200px;
+    margin: 0 auto 1.5rem;
+    animation: gentle-float 4.5s ease-in-out infinite;
+    filter: drop-shadow(0 8px 12px rgba(74, 141, 184, 0.18));
+  }
+  @keyframes gentle-float {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-10px); }
+  }
+  .penguin-sprout {
+    transform-origin: 100px 36px;
+    animation: sprout-sway 3.5s ease-in-out infinite;
+  }
+  @keyframes sprout-sway {
+    0%, 100% { transform: rotate(-4deg); }
+    50%      { transform: rotate(4deg); }
+  }
+  .hero-tag {
+    display: inline-block;
+    background: var(--white);
+    color: var(--primary-dark);
+    padding: 0.4rem 1.1rem;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    margin-bottom: 1.2rem;
+    box-shadow: var(--shadow-soft);
+    letter-spacing: 0.05em;
+  }
+  .hero h1 {
+    font-size: 2.4rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    letter-spacing: 0.04em;
+    color: var(--text);
+  }
+  .hero h1 .ruby {
+    display: block;
+    font-size: 0.95rem;
+    color: var(--text-soft);
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    margin-top: 0.4rem;
+  }
+  .hero-message {
+    font-size: 1.1rem;
+    color: var(--text);
+    max-width: 540px;
+    margin: 0 auto;
+    line-height: 2.1;
+  }
+  .hero-message strong {
+    color: var(--primary-dark);
+    font-weight: 700;
+  }
+  .hero-note-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    margin-top: 2rem;
+    background: linear-gradient(135deg, #41C9B4 0%, #2da896 100%);
+    color: white;
+    padding: 0.85rem 1.8rem;
+    border-radius: 999px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1rem;
+    box-shadow: 0 10px 24px rgba(65, 201, 180, 0.32);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .hero-note-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 30px rgba(65, 201, 180, 0.4);
+  }
+  .hero-note-btn .note-icon { display: inline-flex; }
+  .hero-note-arrow { font-size: 1.05rem; }
+
+  /* ---------- Section common ---------- */
+  section { padding: 5rem 1.5rem; }
+  .section-inner { max-width: 780px; margin: 0 auto; }
+
+  h2 {
+    font-size: 1.7rem;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 0.4rem;
+    color: var(--text);
+    letter-spacing: 0.04em;
+  }
+  .section-sub {
+    text-align: center;
+    color: var(--text-soft);
+    font-size: 0.82rem;
+    margin-bottom: 2.8rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+  }
+  .section-sub::before,
+  .section-sub::after {
+    content: "•";
+    margin: 0 0.6rem;
+    color: var(--primary);
+  }
+
+  /* ---------- About ---------- */
+  .about { background: var(--white); }
+  .profile-card {
+    background: var(--bg-soft);
+    border-radius: 24px;
+    padding: 2.5rem;
+    box-shadow: var(--shadow-soft);
+  }
+  .profile-list {
+    list-style: none;
+    display: grid;
+    gap: 0.9rem;
+    margin-bottom: 1.5rem;
+  }
+  .profile-list li {
+    display: grid;
+    grid-template-columns: 90px 1fr;
+    gap: 1rem;
+    align-items: start;
+  }
+  .profile-label {
+    color: var(--primary-dark);
+    font-weight: 700;
+    font-size: 0.88rem;
+    padding-top: 0.1rem;
+  }
+  .profile-bio {
+    padding-top: 1.6rem;
+    border-top: 1px dashed rgba(124, 185, 216, 0.4);
+    color: var(--text);
+  }
+
+  /* ---------- Story ---------- */
+  .story {
+    background: linear-gradient(180deg, #fefdfb 0%, #fff7e3 100%);
+  }
+  .story-card {
+    background: var(--white);
+    border-radius: 24px;
+    padding: 2.8rem 2.5rem;
+    box-shadow: var(--shadow-card);
+  }
+  .story-stat {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.2rem;
+    margin: 2rem 0 2.4rem;
+    flex-wrap: wrap;
+  }
+  .stat-block {
+    text-align: center;
+    padding: 1rem 1.5rem;
+    border-radius: 18px;
+    background: var(--bg-soft);
+    min-width: 150px;
+  }
+  .stat-block.highlight {
+    background: linear-gradient(135deg, #fff4cc 0%, #ffe39e 100%);
+  }
+  .stat-label {
+    font-size: 0.78rem;
+    color: var(--text-soft);
+    margin-bottom: 0.3rem;
+    letter-spacing: 0.08em;
+  }
+  .stat-value {
+    font-size: 2.3rem;
+    font-weight: 700;
+    color: var(--primary-dark);
+    line-height: 1;
+  }
+  .stat-block.highlight .stat-value { color: #c98a2c; }
+  .stat-arrow {
+    font-size: 1.5rem;
+    color: var(--text-soft);
+  }
+  .story-text p { margin-bottom: 1.2rem; }
+  .story-text p:last-child { margin-bottom: 0; }
+  .story-quote {
+    background: var(--bg-soft);
+    border-left: 4px solid var(--primary);
+    padding: 1.2rem 1.4rem;
+    border-radius: 12px;
+    font-size: 0.98rem;
+    margin: 1.5rem 0;
+    color: var(--text);
+  }
+
+  /* ---------- Blog CTA ---------- */
+  .blog {
+    background: linear-gradient(180deg, var(--bg-soft) 0%, #e3f5f0 100%);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .blog::before, .blog::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(40px);
+    pointer-events: none;
+  }
+  .blog::before {
+    top: -40px; left: -40px;
+    width: 200px; height: 200px;
+    background: rgba(65, 201, 180, 0.18);
+  }
+  .blog::after {
+    bottom: -40px; right: -40px;
+    width: 240px; height: 240px;
+    background: rgba(255, 213, 107, 0.22);
+  }
+  .blog .section-inner { position: relative; z-index: 1; }
+  .blog-card {
+    background: var(--white);
+    border-radius: 28px;
+    padding: 3rem 2.5rem;
+    box-shadow: 0 20px 50px rgba(65, 201, 180, 0.2);
+    border: 2px solid rgba(65, 201, 180, 0.18);
+    position: relative;
+  }
+  .blog-badge {
+    display: inline-block;
+    background: #41C9B4;
+    color: white;
+    padding: 0.3rem 1rem;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    margin-bottom: 1.2rem;
+  }
+  .blog-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    color: var(--text);
+  }
+  .blog-text {
+    color: var(--text);
+    margin-bottom: 2rem;
+    font-size: 1rem;
+    line-height: 2;
+  }
+  .blog-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    background: linear-gradient(135deg, #41C9B4 0%, #2da896 100%);
+    color: white;
+    padding: 1.2rem 2.6rem;
+    border-radius: 999px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1.15rem;
+    box-shadow: 0 14px 30px rgba(65, 201, 180, 0.35);
+    transition: transform 0.2s, box-shadow 0.2s;
+    animation: subtle-pulse 2.8s ease-in-out infinite;
+  }
+  @keyframes subtle-pulse {
+    0%, 100% { box-shadow: 0 14px 30px rgba(65, 201, 180, 0.35); }
+    50%      { box-shadow: 0 14px 36px rgba(65, 201, 180, 0.55); }
+  }
+  .blog-button:hover {
+    transform: translateY(-3px);
+    animation: none;
+    box-shadow: 0 18px 38px rgba(65, 201, 180, 0.5);
+  }
+  .blog-arrow { font-size: 1.15rem; }
+  .blog-note-icon {
+    display: inline-flex;
+    align-items: center;
+  }
+  .blog-subnote {
+    margin-top: 1.5rem;
+    font-size: 0.85rem;
+    color: var(--text-soft);
+  }
+
+  /* ---------- Contact ---------- */
+  .contact { background: var(--white); }
+  .contact-intro {
+    text-align: center;
+    color: var(--text-soft);
+    margin-bottom: 2rem;
+    font-size: 0.98rem;
+  }
+  .contact-form {
+    background: var(--bg-soft);
+    border-radius: 24px;
+    padding: 2.5rem;
+    display: grid;
+    gap: 1.2rem;
+  }
+  .form-field { display: grid; gap: 0.4rem; }
+  .form-field label {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .form-field input,
+  .form-field textarea {
+    border: 1px solid rgba(124, 185, 216, 0.35);
+    border-radius: 12px;
+    padding: 0.85rem 1rem;
+    font-size: 1rem;
+    font-family: inherit;
+    background: white;
+    color: var(--text);
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .form-field input:focus,
+  .form-field textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(124, 185, 216, 0.18);
+  }
+  .form-field textarea { min-height: 130px; resize: vertical; }
+  .submit-btn {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 0.95rem 2.4rem;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 1rem;
+    font-family: inherit;
+    cursor: pointer;
+    transition: transform 0.2s, background 0.2s;
+    justify-self: center;
+    margin-top: 0.4rem;
+  }
+  .submit-btn:hover { background: var(--primary-dark); transform: translateY(-2px); }
+  .form-note {
+    text-align: center;
+    font-size: 0.82rem;
+    color: var(--text-soft);
+    margin-top: 0.2rem;
+  }
+  .form-success {
+    display: none;
+    background: linear-gradient(135deg, #e8f5e9 0%, #d4ead8 100%);
+    color: #3a6b48;
+    padding: 1rem 1.2rem;
+    border-radius: 12px;
+    text-align: center;
+    font-weight: 700;
+    margin-top: 0.5rem;
+  }
+  .form-success.show { display: block; }
+
+  /* ---------- Footer ---------- */
+  footer {
+    background: var(--penguin-navy);
+    color: rgba(255,255,255,0.82);
+    padding: 2.8rem 1.5rem 2rem;
+    text-align: center;
+  }
+  .footer-inner { max-width: 800px; margin: 0 auto; }
+  .footer-name {
+    font-weight: 700;
+    margin-bottom: 0.4rem;
+    color: white;
+    font-size: 1.05rem;
+  }
+  .footer-tag {
+    font-size: 0.88rem;
+    color: rgba(255,255,255,0.7);
+  }
+  .footer-links {
+    margin: 1.2rem 0 0.8rem;
+    display: flex;
+    justify-content: center;
+    gap: 1.6rem;
+    flex-wrap: wrap;
+  }
+  .footer-links a {
+    color: rgba(255,255,255,0.9);
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--accent); }
+  .footer-copyright {
+    font-size: 0.78rem;
+    color: rgba(255,255,255,0.5);
+    margin-top: 1rem;
+    letter-spacing: 0.05em;
+  }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 640px) {
+    .hero { padding: 3rem 1.2rem 4rem; }
+    .hero h1 { font-size: 1.75rem; }
+    .hero-message { font-size: 0.98rem; line-height: 2; }
+    section { padding: 3.6rem 1.2rem; }
+    h2 { font-size: 1.4rem; }
+    .section-sub { font-size: 0.75rem; }
+    .penguin-illustration { width: 150px; height: 150px; }
+    .profile-card, .story-card, .contact-form { padding: 1.8rem 1.4rem; }
+    .profile-list li {
+      grid-template-columns: 1fr;
+      gap: 0.2rem;
+    }
+    .profile-label { font-size: 0.82rem; }
+    .nav-links { gap: 0.9rem; }
+    .nav-links a { font-size: 0.82rem; }
+    .stat-block { padding: 0.8rem 1.2rem; min-width: 120px; }
+    .stat-value { font-size: 1.9rem; }
+    .blog-button { padding: 0.9rem 1.8rem; font-size: 1rem; }
+  }
+</style>
+</head>
+<body id="top">
+
+<!-- ====== Navigation ====== -->
+<nav>
+  <div class="nav-inner">
+    <a href="#top" class="nav-logo" aria-label="ペンギン先生 トップへ">
+      <svg width="28" height="32" viewBox="0 0 100 110" aria-hidden="true" style="overflow:visible">
+        <!-- 芽 -->
+        <path d="M 50 22 Q 50 14 50 8" stroke="#6fbf73" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+        <path d="M 50 12 Q 42 6 38 14 Q 44 18 50 15 Z" fill="#7fce82"/>
+        <path d="M 50 9 Q 60 4 64 12 Q 56 17 50 13 Z" fill="#8fd892"/>
+        <!-- ペンギン -->
+        <ellipse cx="50" cy="58" rx="30" ry="35" fill="#3d4a5c"/>
+        <ellipse cx="50" cy="65" rx="20" ry="25" fill="#ffffff"/>
+        <circle cx="42" cy="45" r="3.2" fill="#3d4a5c"/>
+        <circle cx="58" cy="45" r="3.2" fill="#3d4a5c"/>
+        <polygon points="50,51 46,56 54,56" fill="#ffa94d"/>
+      </svg>
+      ペンギン先生
+    </a>
+    <ul class="nav-links">
+      <li><a href="#about">プロフィール</a></li>
+      <li><a href="#story">想い</a></li>
+      <li><a href="#blog" class="nav-blog">note</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ====== Hero ====== -->
+<header class="hero">
+  <div class="hero-inner">
+    <div class="penguin-illustration" aria-hidden="true">
+      <!-- ペンギンSVG -->
+      <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+        <!-- 影 -->
+        <ellipse cx="100" cy="186" rx="50" ry="6" fill="#3d4a5c" opacity="0.12"/>
+        <!-- 🌱 頭の上の芽 -->
+        <g class="penguin-sprout">
+          <!-- 茎 -->
+          <path d="M 100 36 Q 100 22 100 10" stroke="#6fbf73" stroke-width="3" stroke-linecap="round" fill="none"/>
+          <!-- 左の葉っぱ -->
+          <path d="M 100 16 Q 86 8 82 18 Q 90 24 100 20 Z" fill="#7fce82"/>
+          <path d="M 100 16 Q 90 12 86 18" stroke="#5aa85e" stroke-width="1" fill="none" stroke-linecap="round"/>
+          <!-- 右の葉っぱ -->
+          <path d="M 100 12 Q 116 4 120 16 Q 110 22 100 16 Z" fill="#8fd892"/>
+          <path d="M 100 12 Q 110 8 116 14" stroke="#5aa85e" stroke-width="1" fill="none" stroke-linecap="round"/>
+        </g>
+        <!-- 足 -->
+        <ellipse cx="80" cy="178" rx="14" ry="6" fill="#ffa94d"/>
+        <ellipse cx="120" cy="178" rx="14" ry="6" fill="#ffa94d"/>
+        <ellipse cx="80" cy="176" rx="12" ry="4" fill="#ffb86b"/>
+        <ellipse cx="120" cy="176" rx="12" ry="4" fill="#ffb86b"/>
+        <!-- 体（後ろ・濃紺） -->
+        <ellipse cx="100" cy="105" rx="62" ry="72" fill="#3d4a5c"/>
+        <!-- 頭まわりのハイライト -->
+        <ellipse cx="100" cy="60" rx="50" ry="40" fill="#4a5a72"/>
+        <!-- おなか（白） -->
+        <ellipse cx="100" cy="120" rx="42" ry="55" fill="#ffffff"/>
+        <!-- 羽 -->
+        <ellipse cx="40" cy="110" rx="12" ry="32" fill="#34404f" transform="rotate(-12 40 110)"/>
+        <ellipse cx="160" cy="110" rx="12" ry="32" fill="#34404f" transform="rotate(12 160 110)"/>
+        <!-- 目（白） -->
+        <ellipse cx="82" cy="82" rx="9" ry="11" fill="#ffffff"/>
+        <ellipse cx="118" cy="82" rx="9" ry="11" fill="#ffffff"/>
+        <!-- 瞳 -->
+        <circle cx="83" cy="84" r="5" fill="#3d4a5c"/>
+        <circle cx="119" cy="84" r="5" fill="#3d4a5c"/>
+        <!-- 瞳のハイライト -->
+        <circle cx="85" cy="82" r="1.8" fill="#ffffff"/>
+        <circle cx="121" cy="82" r="1.8" fill="#ffffff"/>
+        <!-- くちばし -->
+        <path d="M 100 96 L 90 106 L 110 106 Z" fill="#ffa94d"/>
+        <path d="M 100 100 L 93 105 L 107 105 Z" fill="#ff9333" opacity="0.5"/>
+        <!-- ほっぺ -->
+        <ellipse cx="72" cy="100" rx="6" ry="4" fill="#ffc4d0" opacity="0.6"/>
+        <ellipse cx="128" cy="100" rx="6" ry="4" fill="#ffc4d0" opacity="0.6"/>
+      </svg>
+    </div>
+    <span class="hero-tag">愛知県 / 元小学校教員</span>
+    <h1>
+      ペンギン先生
+      <span class="ruby">たかはし あやお</span>
+    </h1>
+    <p class="hero-message">
+      子ども達の<strong>可能性を信じる気持ち</strong>が、<br>
+      波紋のように、やさしく広がっていきますように。
+    </p>
+    <a class="hero-note-btn" href="https://note.com/prime_zinnia3572" target="_blank" rel="noopener">
+      <span class="note-icon" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="2" y="2" width="20" height="20" rx="4" fill="#41C9B4"/>
+          <path d="M7 7.5h6.2c2.4 0 4 1.6 4 4v5h-2.6v-4.7c0-1.2-.7-1.9-1.9-1.9H9.6V16.5H7V7.5z" fill="#fff"/>
+        </svg>
+      </span>
+      noteで記事を読む
+      <span class="hero-note-arrow" aria-hidden="true">→</span>
+    </a>
+  </div>
+</header>
+
+<!-- ====== About ====== -->
+<section class="about" id="about">
+  <div class="section-inner">
+    <h2>プロフィール</h2>
+    <p class="section-sub">About</p>
+
+    <div class="profile-card">
+      <ul class="profile-list">
+        <li><span class="profile-label">名前</span><span>ペンギン先生（たかはし あやお）</span></li>
+        <li><span class="profile-label">在住</span><span>愛知県</span></li>
+        <li><span class="profile-label">経歴</span><span>元小学校教員</span></li>
+        <li><span class="profile-label">活動</span><span>noteを中心に、教育や子ども達への想いを発信</span></li>
+      </ul>
+      <div class="profile-bio">
+        <p>
+          学級崩壊のクラスを受け持ち、子ども達を目の前にして「何をしたらいいのか、どう理解したらいいのか」分からず、とても困っていたあの頃の自分を思い出しながら発信しています。自己肯定感の低い子ども達や、家族の心の闇に直面し、試行錯誤しながらも一つ一つ課題に取り組んできました。
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== Story ====== -->
+<section class="story" id="story">
+  <div class="section-inner">
+    <h2>想い・実績</h2>
+    <p class="section-sub">Story</p>
+
+    <div class="story-card">
+      <div class="story-text">
+        <p>
+          学級崩壊のクラスに飛び込んだ最初の日、子ども達の表情を見て、「何をしたらいいのか、どう理解したらいいのか」分かりませんでした。教科書通りに進めても、声は届かない。<br>
+          自己肯定感の低い子ども達、家族の中に抱える心の闇。目の前の課題は、ひとつではありませんでした。
+        </p>
+
+        <div class="story-quote">
+          「先生、ぼくはどうせダメだから。」<br>
+          そんな声を、何度も聞きました。
+        </div>
+
+        <p>
+          それでも、ひとりひとりに向き合うこと、信じ続けることだけは、手放しませんでした。試行錯誤を重ねながら、ひとつひとつの課題に取り組んでいきました。
+        </p>
+      </div>
+
+      <div class="story-stat">
+        <div class="stat-block">
+          <div class="stat-label">全国平均</div>
+          <div class="stat-value">76%</div>
+        </div>
+        <div class="stat-arrow" aria-hidden="true">→</div>
+        <div class="stat-block">
+          <div class="stat-label">受け持ち当初</div>
+          <div class="stat-value">低い</div>
+        </div>
+        <div class="stat-arrow" aria-hidden="true">→</div>
+        <div class="stat-block highlight">
+          <div class="stat-label">1年後</div>
+          <div class="stat-value">97%</div>
+        </div>
+      </div>
+
+      <div class="story-text">
+        <p>
+          結果として、全国平均76%よりも低かったクラスの子ども達の自己肯定感は、<strong>97%</strong>へと向上しました。<br>
+          この経験を通じて伝えたいのは、特別なテクニックではなく、「<strong>あなたには可能性がある</strong>」と信じ続けるまなざしの力です。
+        </p>
+        <p>
+          このサイトやブログを通じて、子ども達の可能性を信じる気持ちが、波紋のように、先生方や子ども達に関わる大人たちへと、やさしく広がっていくことを願っています。
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== Blog CTA ====== -->
+<section class="blog" id="blog">
+  <div class="section-inner">
+    <h2>note ブログ</h2>
+    <p class="section-sub">Blog</p>
+
+    <div class="blog-card">
+      <div class="blog-badge">▶ いちばん読んでほしい場所</div>
+      <div class="blog-title">noteで、想いを綴っています。</div>
+      <p class="blog-text">
+        日々考えていること、教室で出会った小さな物語、<br>
+        子ども達と向き合う中で大切にしたい視点を、<br>
+        ことばにしてお届けしています。
+      </p>
+      <a class="blog-button" href="https://note.com/prime_zinnia3572" target="_blank" rel="noopener">
+        <span class="blog-note-icon" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="2" y="2" width="20" height="20" rx="4" fill="#ffffff"/>
+            <path d="M7 7.5h6.2c2.4 0 4 1.6 4 4v5h-2.6v-4.7c0-1.2-.7-1.9-1.9-1.9H9.6V16.5H7V7.5z" fill="#41C9B4"/>
+          </svg>
+        </span>
+        noteで記事を読む
+        <span class="blog-arrow" aria-hidden="true">→</span>
+      </a>
+      <p class="blog-subnote">@prime_zinnia3572 / 不定期更新</p>
+    </div>
+  </div>
+</section>
+
+<!-- ====== Footer ====== -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-name">ペンギン先生（たかはし あやお）</div>
+    <div class="footer-tag">子ども達の可能性を信じる気持ちを、波紋のように。</div>
+    <div class="footer-links">
+      <a href="#about">プロフィール</a>
+      <a href="#story">想い</a>
+      <a href="https://note.com/prime_zinnia3572" target="_blank" rel="noopener">note</a>
+    </div>
+    <div class="footer-copyright">© 2026 ペンギン先生 / たかはし あやお. All rights reserved.</div>
+  </div>
+</footer>
+
+</body>
+</html>
